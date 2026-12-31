@@ -3,3 +3,4 @@ Daily Lead Sheets/
 __pycache__/
 *.pyc
 .DS_Store
+deploy/huggingface/out/
