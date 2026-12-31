@@ -8,4 +8,5 @@ if ! command -v python3 >/dev/null 2>&1; then
   read -p "Press Enter to close..."
   exit 1
 fi
+python3 updater.py
 python3 app.py

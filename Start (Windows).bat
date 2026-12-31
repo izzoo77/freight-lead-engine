@@ -3,11 +3,13 @@ REM Double-click this file to start Freight Lead Engine.
 cd /d "%~dp0"
 where py >nul 2>nul
 if %errorlevel%==0 (
+  py -3 updater.py
   py -3 app.py
   goto end
 )
 where python >nul 2>nul
 if %errorlevel%==0 (
+  python updater.py
   python app.py
   goto end
 )
