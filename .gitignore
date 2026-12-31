@@ -6,3 +6,4 @@ __pycache__/
 deploy/huggingface/out/
 .version
 *.new/
+*.zip
