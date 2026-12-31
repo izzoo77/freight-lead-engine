@@ -21,17 +21,23 @@ ONE-TIME SETUP (about 5 minutes)
      the Start file again.
    - WINDOWS: go to python.org/downloads, download and install Python.
      IMPORTANT: on the first install screen, tick "Add python.exe to PATH".
+   - LINUX: Python 3 is almost always already installed. If not, install it
+     with your package manager (e.g. "sudo apt install python3").
 
 3. The first time you open the Start file:
    - MAC: if it says "unidentified developer", RIGHT-click the file, choose
      Open, then click Open again.
    - WINDOWS: if a blue "Windows protected your PC" box appears, click
      "More info" then "Run anyway".
+   - LINUX: double-click "start-linux.sh" and choose "Run" (or right-click >
+     "Run as a Program"). If it opens as text instead, open a terminal in
+     this folder and type:  ./start-linux.sh
 
 
 EVERY DAY
 ---------
-1. Double-click the Start file ("Start (Mac).command" or "Start (Windows).bat").
+1. Double-click the Start file ("Start (Mac).command", "Start (Windows).bat"
+   or "start-linux.sh").
    A black window opens (leave it open) and your browser opens the app.
    If the browser doesn't open, go to:  http://127.0.0.1:8765
 
