@@ -1,0 +1,13 @@
+# Render.com blueprint: free web service for Freight Lead Engine.
+services:
+  - type: web
+    name: freight-lead-engine
+    runtime: python
+    plan: free
+    buildCommand: "echo no dependencies to install"
+    startCommand: "python3 app.py"
+    envVars:
+      - key: APP_PASSWORD
+        sync: false   # Render asks you to type it when you deploy
+      - key: PYTHON_VERSION
+        value: "3.11.9"

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Lead Engine</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e3e6ec; --accent:#1f6feb; --accent-ink:#fff;
+          --green:#1a7f37; --greenbg:#dcf3e3; --blue:#1f5fbf; --bluebg:#ddeaf9; --amber:#8a5a00; --amberbg:#fff1c7; --red:#b42318; --redbg:#fde1de; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 28px; display:flex; align-items:center; gap:28px; }
+  header h1 { font-size:18px; margin:0; font-weight:650; }
+  nav button { background:none; border:0; font:inherit; color:var(--muted); padding:8px 12px; border-radius:8px; cursor:pointer; }
+  nav button.on { background:var(--bg); color:var(--ink); font-weight:600; }
+  main { max-width:1100px; margin:26px auto; padding:0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:18px; }
+  .card h2 { margin:0 0 4px; font-size:16px; }
+  .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:5px; }
+  select, input[type=number], input[type=text], textarea { font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  select { min-width:250px; }
+  textarea { width:100%; min-height:120px; }
+  .btn { font:inherit; font-weight:600; padding:10px 18px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .check { display:flex; gap:8px; align-items:center; font-size:14px; color:var(--ink); margin-top:14px; }
+  .log { background:#0f1420; color:#cfe3ff; font:13px/1.55 ui-monospace, Menlo, Consolas, monospace; border-radius:10px; padding:14px 16px; height:260px; overflow:auto; white-space:pre-wrap; margin-top:16px; }
+  .done { display:none; margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--greenbg); color:#0b4a1f; align-items:center; gap:14px; flex-wrap:wrap; }
+  .stats { display:flex; gap:28px; margin-top:4px; color:var(--muted); font-size:14px; }
+  .stats b { color:var(--ink); font-size:18px; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; color:var(--muted); font-weight:600; padding:8px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td small { color:var(--muted); display:block; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .verified { background:var(--greenbg); color:var(--green); } .likely { background:var(--bluebg); color:var(--blue); }
+  .risky { background:var(--amberbg); color:var(--amber); } .invalid { background:var(--redbg); color:var(--red); }
+  .tbl-tools { display:flex; gap:10px; margin-bottom:12px; align-items:center; flex-wrap:wrap; }
+  .tbl-tools input { flex:1; min-width:200px; }
+  td input.note { width:100%; min-width:160px; padding:5px 7px; font-size:13px; }
+  .linkbtn { background:none; border:0; color:var(--accent); cursor:pointer; padding:0; font:inherit; font-size:12.5px; }
+  .muted { color:var(--muted); }
+  .legend div { margin:6px 0; font-size:14px; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚚 Freight Lead Engine</h1>
+  <nav>
+    <button data-tab="find" class="on">Find leads</button>
+    <button data-tab="leads">My leads</button>
+    <button data-tab="setup">My lists &amp; settings</button>
+  </nav>
+</header>
+
+<main>
+<!-- FIND -->
+<section id="tab-find">
+  <div class="card">
+    <h2>Find new shippers</h2>
+    <p class="sub">Pick an industry and a state, then press Find. New companies only: anything already in your lists is skipped automatically.</p>
+    <div class="row">
+      <div><label>Industry</label><select id="industry"></select></div>
+      <div><label>State</label><select id="state"></select></div>
+      <div><label>How many</label><input id="count" type="number" min="1" max="200" value="10" style="width:90px"></div>
+      <button class="btn primary" id="go">Find leads</button>
+      <button class="btn hide" id="stop">Stop</button>
+    </div>
+    <label class="check"><input type="checkbox" id="risky"> Also include <b>risky</b> emails (gmail/yahoo addresses, catch-all domains)</label>
+    <div class="stats" id="stats"></div>
+    <div class="done" id="done"><span id="doneText"></span>
+      <a class="btn primary" id="dl" href="#">Download spreadsheet</a>
+      <button class="btn" id="openFolder">Open folder</button>
+    </div>
+    <div class="log" id="log">Ready. Choose an industry and state, then press “Find leads”.</div>
+  </div>
+</section>
+
+<!-- LEADS -->
+<section id="tab-leads" class="hide">
+  <div class="card">
+    <h2>All my leads</h2>
+    <p class="sub">Every lead ever found. After you email someone, press “Contacted today” and add reply/quote notes. Everything saves by itself.</p>
+    <div class="tbl-tools">
+      <input type="text" id="search" placeholder="Search company, name, email, city…">
+      <select id="filterStatus" style="min-width:160px">
+        <option value="">All</option><option value="new">Not contacted yet</option><option value="contacted">Contacted</option><option value="dnc">Do not contact</option>
+      </select>
+      <a class="btn" href="/api/export-all">Download all as spreadsheet</a>
+    </div>
+    <div style="overflow:auto"><table id="leadTable"><thead><tr>
+      <th>Company</th><th>Contact</th><th>Email</th><th>Status</th><th>Phone</th><th>Fleet</th><th>Last contacted</th><th>Reply / quote notes</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="muted" id="leadCount"></p>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section id="tab-setup" class="hide">
+  <div class="card">
+    <h2>1. Upload the emails you already have</h2>
+    <p class="sub">Upload your spreadsheet (.xlsx or .csv). The app reads every email in it and never gives you those people (or their companies) again. You can upload more files any time.</p>
+    <div class="row"><input type="file" id="existingFile" accept=".xlsx,.csv,.txt"><button class="btn" id="uploadBtn">Upload</button></div>
+    <p id="uploadMsg" class="muted"></p>
+  </div>
+  <div class="card">
+    <h2>2. Do-not-contact list</h2>
+    <p class="sub">One per line. Put a full email (<i>bob@acme.com</i>) to block one person, or a website/domain (<i>acme.com</i>) to block the whole company.</p>
+    <textarea id="dnc"></textarea>
+    <div style="margin-top:10px"><button class="btn" id="saveDnc">Save list</button> <span id="dncMsg" class="muted"></span></div>
+  </div>
+  <div class="card">
+    <h2>What the email labels mean</h2>
+    <div class="legend">
+      <div><span class="pill verified">verified</span> the company's mail server confirmed this exact mailbox exists. Only possible if your internet allows the check, and most home internet doesn't.</div>
+      <div><span class="pill likely">likely valid</span> the domain receives email <b>and</b> the company itself published this address (on its website or its government DOT registration).</div>
+      <div><span class="pill risky">risky</span> could be fine, but can't be confirmed: personal gmail/yahoo, or a domain that accepts any address.</div>
+      <div><span class="pill invalid">invalid</span> bad format or the domain can't receive email. These are never shown to you.</div>
+      <p class="muted">No email is ever invented or guessed. Each one shows where it was found.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Optional: free government data key</h2>
+    <p class="sub">Leave empty unless runs often say “government database is busy”. Get a free key at data.transportation.gov → Sign up → Developer settings → Create app token, then paste it here.</p>
+    <div class="row"><input type="text" id="token" placeholder="App token (optional)" style="min-width:340px"><button class="btn" id="saveToken">Save</button> <span id="tokenMsg" class="muted"></span></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = (p, o) => fetch(p, o).then(r => r.json());
+let opts = {}, leads = [], polling = null;
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  ['find','leads','setup'].forEach(t => $('#tab-'+t).classList.toggle('hide', t !== b.dataset.tab));
+  if (b.dataset.tab === 'leads') loadLeads();
+});
+
+async function loadOptions() {
+  opts = await api('/api/options');
+  if (!$('#industry').options.length) {
+    $('#industry').innerHTML = opts.industries.map(i => `<option>${i}</option>`).join('');
+    $('#state').innerHTML = Object.entries(opts.states).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+    $('#industry').value = localStorage.ind || 'Food & beverage';
+    $('#state').value = localStorage.st || 'TX';
+    $('#dnc').value = opts.dnc.join('\n');
+    $('#token').placeholder = opts.has_token ? 'Key saved ✓ (paste a new one to replace)' : 'App token (optional)';
+  }
+  $('#stats').innerHTML = `<div><b>${opts.found_today}</b>found today</div><div><b>${opts.total}</b>leads in total</div><div><b>${opts.existing}</b>existing emails skipped</div><div><b>${opts.dnc.length}</b>on do-not-contact</div>`;
+}
+
+$('#go').onclick = async () => {
+  localStorage.ind = $('#industry').value; localStorage.st = $('#state').value;
+  const r = await fetch('/api/run', {method:'POST', body: JSON.stringify({industry:$('#industry').value, state:$('#state').value, count:+$('#count').value, include_risky:$('#risky').checked})});
+  if (!r.ok) { alert((await r.json()).error); return; }
+  $('#done').style.display = 'none';
+  setRunning(true); poll();
+};
+$('#stop').onclick = () => fetch('/api/stop', {method:'POST'});
+$('#openFolder').onclick = () => api('/api/open-folder').then(r => { if (r.ok === false) alert('This copy runs online, so there is no folder to open. Use the download buttons instead.'); });
+
+function setRunning(on) { $('#go').disabled = on; $('#go').textContent = on ? 'Searching…' : 'Find leads'; $('#stop').classList.toggle('hide', !on); }
+
+async function poll() {
+  clearTimeout(polling);
+  const j = await api('/api/job');
+  const box = $('#log'); const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  if (j.log.length) box.textContent = j.log.join('\n');
+  if (atBottom) box.scrollTop = box.scrollHeight;
+  if (j.running) { polling = setTimeout(poll, 1200); return; }
+  setRunning(false); loadOptions();
+  if (j.file) {
+    $('#doneText').innerHTML = `<b>${j.count} new leads</b> saved to your spreadsheet.`;
+    $('#dl').href = '/api/download?file=' + encodeURIComponent(j.file);
+    $('#done').style.display = 'flex';
+  }
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill = s => `<span class="pill ${s==='likely valid'?'likely':s}">${esc(s)}</span>`;
+
+async function loadLeads() { leads = await api('/api/leads'); renderLeads(); }
+function renderLeads() {
+  const q = $('#search').value.toLowerCase(), f = $('#filterStatus').value;
+  const rows = leads.filter(r => (!f || (f==='contacted' ? r.last_contacted && r.status!=='dnc' : f==='new' ? !r.last_contacted && r.status!=='dnc' : r.status===f))
+    && (!q || [r.company,r.contact_name,r.email,r.city,r.industry,r.notes].join(' ').toLowerCase().includes(q)));
+  $('#leadTable tbody').innerHTML = rows.map(r => `<tr style="${r.status==='dnc'?'opacity:.45':''}">
+    <td><b>${esc(r.company)}</b><small>${esc(r.industry)} · ${esc(r.city)}, ${esc(r.state)}</small>${r.website?`<small><a href="${esc(r.website)}" target="_blank">${esc(r.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></small>`:''}</td>
+    <td>${esc(r.contact_name)||'<span class="muted">-</span>'}<small>${esc(r.title)}</small><small>${esc(r.tier_label)}</small></td>
+    <td>${esc(r.email)}<small>found on: ${esc(r.email_found_on)}</small></td>
+    <td>${pill(r.email_status)}</td>
+    <td style="white-space:nowrap">${esc(r.phone)}</td>
+    <td><small>${esc(r.fleet)}</small></td>
+    <td style="white-space:nowrap">${esc(r.last_contacted)||'<span class="muted">never</span>'}<br><button class="linkbtn" onclick="contacted('${r.id}')">Contacted today</button></td>
+    <td><input class="note" value="${esc(r.notes)}" onchange="saveNote('${r.id}', this.value)" placeholder="e.g. replied, wants quote ATL→DAL"></td>
+    <td>${r.status==='dnc'?'<small>do not contact</small>':`<button class="linkbtn" onclick="dnc('${r.id}')">Do not contact</button>`}</td>
+  </tr>`).join('');
+  $('#leadCount').textContent = `${rows.length} of ${leads.length} leads shown`;
+}
+$('#search').oninput = renderLeads; $('#filterStatus').onchange = renderLeads;
+
+async function saveLead(id, fields) { await fetch('/api/lead', {method:'POST', body: JSON.stringify({id, ...fields})}); }
+async function contacted(id) { const d = new Date().toISOString().slice(0,10); const r = leads.find(x=>x.id===id); r.last_contacted = d; r.status = r.status==='dnc'?'dnc':'contacted'; await saveLead(id, {last_contacted:d, status:r.status}); renderLeads(); }
+async function saveNote(id, v) { leads.find(x=>x.id===id).notes = v; await saveLead(id, {notes:v}); }
+async function dnc(id) { if (!confirm('Never show or export this contact again?')) return; await saveLead(id, {status:'dnc'}); await loadLeads(); loadOptions(); }
+
+$('#uploadBtn').onclick = async () => {
+  const f = $('#existingFile').files[0]; if (!f) { $('#uploadMsg').textContent = 'Choose a file first.'; return; }
+  $('#uploadMsg').textContent = 'Reading…';
+  const r = await fetch('/api/upload-existing', {method:'POST', headers:{'X-Filename': encodeURIComponent(f.name)}, body: await f.arrayBuffer()});
+  const j = await r.json();
+  $('#uploadMsg').textContent = j.error || `Found ${j.found} emails, ${j.added} were new. You now have ${j.total} emails that will be skipped.`;
+  loadOptions();
+};
+$('#saveDnc').onclick = async () => { await api('/api/dnc', {method:'POST', body: JSON.stringify({entries: $('#dnc').value.split('\n')})}); $('#dncMsg').textContent = 'Saved ✓'; loadOptions(); };
+$('#saveToken').onclick = async () => { await api('/api/settings', {method:'POST', body: JSON.stringify({fmcsa_app_token: $('#token').value.trim()})}); $('#tokenMsg').textContent = 'Saved ✓'; };
+
+loadOptions(); api('/api/job').then(j => { if (j.running) { setRunning(true); poll(); } });
+</script>
+</body>
+</html>

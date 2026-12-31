@@ -1,0 +1,104 @@
+FREIGHT LEAD ENGINE - HOW TO USE
+================================
+
+What it does
+------------
+Finds US companies that ship goods (manufacturers, food producers, distributors,
+building materials...), finds the best person to email at each one, checks the
+email, removes duplicates, and gives you a spreadsheet. It never sends emails.
+
+It is 100% free. No accounts, no subscriptions, no API keys needed.
+Everything stays on your own computer.
+
+
+ONE-TIME SETUP (about 5 minutes)
+--------------------------------
+1. Unzip this folder and put it somewhere easy, like Documents or Desktop.
+
+2. You need Python (free).
+   - MAC: just double-click "Start (Mac).command". If your Mac says it needs
+     "command line developer tools", click Install, wait, then double-click
+     the Start file again.
+   - WINDOWS: go to python.org/downloads, download and install Python.
+     IMPORTANT: on the first install screen, tick "Add python.exe to PATH".
+
+3. The first time you open the Start file:
+   - MAC: if it says "unidentified developer", RIGHT-click the file, choose
+     Open, then click Open again.
+   - WINDOWS: if a blue "Windows protected your PC" box appears, click
+     "More info" then "Run anyway".
+
+
+EVERY DAY
+---------
+1. Double-click the Start file ("Start (Mac).command" or "Start (Windows).bat").
+   A black window opens (leave it open) and your browser opens the app.
+   If the browser doesn't open, go to:  http://127.0.0.1:8765
+
+2. "Find leads" tab: pick an Industry, a State and How many (up to 50/day is
+   a good target), then press "Find leads". It takes 1-5 minutes.
+
+3. Press "Download spreadsheet". Every day's sheet is also saved in the
+   folder "Daily Lead Sheets" inside this folder.
+
+4. After you email someone, open the "My leads" tab, press "Contacted today"
+   and type any reply / quote notes. It saves by itself.
+
+5. When you're done, close the black window. That stops the app.
+
+
+FIRST THING TO DO: upload the emails you already have
+------------------------------------------------------
+"My lists & settings" tab > step 1 > choose your spreadsheet (.xlsx or .csv) >
+Upload. Those people and their companies will never be given to you again.
+
+Do-not-contact list: same tab, step 2. One per line. A full email blocks one
+person; a website like acme.com blocks the whole company.
+
+
+WHAT THE EMAIL LABELS MEAN
+--------------------------
+verified      The company's mail server confirmed the mailbox. Only possible if
+              your internet allows this check (most home internet doesn't).
+likely valid  The company's domain receives email AND the company itself
+              published this address (on its own website or its government
+              DOT registration). This is the best label most people will see.
+risky         Might work but can't be confirmed (gmail/yahoo, catch-all
+              domains). Hidden unless you tick "Also include risky emails".
+invalid       Bad or dead. Never shown.
+
+No email is ever made up or guessed. The "Email found on" column shows exactly
+where each one came from.
+
+
+WHERE THE LEADS COME FROM (all free and allowed)
+------------------------------------------------
+- FMCSA Company Census: US Department of Transportation public data. Companies
+  registered as hauling THEIR OWN goods, i.e. real shippers. Gives phone, an
+  officer's name and often the email of the person who handles their trucks.
+  These companies own some trucks (fleet size is shown), but most still
+  hire outside carriers for overflow, long distance and LTL.
+- OpenStreetMap: open map data of factories, plants and wholesalers. These
+  often have NO trucks of their own (shown as "relies on outside carriers").
+- Each company's own website, for contacts (shipping/logistics people first,
+  then purchasing/operations, then a general inbox). Sites that ask robots
+  not to visit are skipped.
+- NOT used: ThomasNet, Yellow Pages, Apollo, RocketReach, LinkedIn, Google
+  Maps. Their terms forbid automated collection without a paid API.
+
+
+TIPS
+----
+- Each run gives only NEW companies. When a state + industry runs dry, switch
+  state or industry.
+- "Contact priority" column: 1 = shipping/logistics (best), 2 = purchasing /
+  operations / fleet contact, 3 = other person, 4 = general inbox.
+- If runs often say "government database is busy", get a FREE key:
+  data.transportation.gov > Sign In / Sign Up > your profile > Developer
+  Settings > Create New App Token. Paste it in "My lists & settings" at the
+  bottom. This makes runs faster.
+- To move to a new computer, copy this whole folder (the "data" folder holds
+  your lists and leads).
+- Before cold emailing, follow US CAN-SPAM rules: your real name and business
+  address in the email, and an easy way to opt out. Add anyone who opts out to
+  the do-not-contact list.
